@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dấu Chân Việt — Khám phá Việt Nam từ Bắc chí Nam</title>
+<meta name="theme-color" content="#0a1311">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%230a1311' stroke='%23e3b866' stroke-width='2'/%3E%3Cpath d='M14 31c3-3 1-6 4-9s6-2 6-7c0-2-1-4-3-5 5 0 9 4 8 9-1 6-6 6-8 10-1 2-4 3-7 2z' fill='%23e3b866'/%3E%3C/svg%3E">
+<meta name="description" content="Khám phá những địa danh, ẩm thực, lễ hội và lên kế hoạch hành trình khắp Việt Nam.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>.land{fill:url(#landG)}</style>
+
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="grain"></div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#home" aria-label="Dấu Chân Việt">
+    <svg width="34" height="34" viewBox="0 0 40 40"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d99a"/><stop offset="1" stop-color="#e2563f"/></linearGradient></defs><circle cx="20" cy="20" r="19" fill="none" stroke="url(#lg)" stroke-width="2"/><path d="M14 31c3-3 1-6 4-9s6-2 6-7c0-2-1-4-3-5 5 0 9 4 8 9-1 6-6 6-8 10-1 2-4 3-7 2z" fill="url(#lg)"/></svg>
+    <span>Dấu Chân <b>Việt</b></span>
+  </a>
+  <nav class="links" id="links">
+    <a href="#explore">Khám phá</a><a href="#map">Bản đồ</a><a href="#food">Ẩm thực</a><a href="#festival">Lễ hội</a><a href="#planner">Gợi ý hành trình</a><a href="#contact">Liên hệ</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="icon-btn" id="themeBtn" aria-label="Đổi giao diện sáng/tối"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+    <button class="btn small" id="tripBtn">Chuyến đi <span class="count" id="tripCount">0</span></button>
+    <button class="icon-btn burger" id="burger" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg" id="heroBg"></div>
+  <canvas id="dust"></canvas>
+  <div class="hero-content">
+    <p class="eyebrow">Từ địa đầu Hà Giang đến mũi Cà Mau</p>
+    <h1 id="h1"></h1>
+    <p class="lead">Hơn 3.260 km bờ biển, 54 dân tộc và vô vàn câu chuyện chưa kể. Hãy để chúng tôi dẫn bạn tới những miền đất, món ăn và lễ hội làm nên hồn Việt.</p>
+    <form class="hero-search" id="heroForm" autocomplete="off">
+      <div class="sbox">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="heroInput" placeholder="Bạn muốn đi đâu? Thử “biển”, “Hội An”, “săn mây”…" aria-label="Tìm điểm đến">
+        <button class="btn" type="submit">Khám phá</button>
+      </div>
+      <div class="suggest" id="suggest"></div>
+    </form>
+    <div class="quick">
+      <button class="qchip" data-r="bac">Miền Bắc</button>
+      <button class="qchip" data-r="trung">Miền Trung</button>
+      <button class="qchip" data-r="nam">Miền Nam</button>
+      <button class="qchip" id="randBtn">Bất ngờ cho tôi</button>
+    </div>
+  </div>
+  <aside class="hero-card" id="heroCard"></aside>
+  <div class="hero-dots" id="heroDots"></div>
+  <div class="scroll-cue"></div>
+</section>
+
+<div class="wrap stats reveal">
+  <div class="stats-in">
+    <div class="stat"><b data-count="136">0</b><span>Điểm đến tuyển chọn</span></div>
+    <div class="stat"><b data-count="3">0</b><span>Miền – ba sắc thái</span></div>
+    <div class="stat"><b data-count="3260" data-sep="1">0</b><span>km bờ biển</span></div>
+    <div class="stat"><b data-count="54">0</b><span>dân tộc anh em</span></div>
+  </div>
+</div>
+
+<!-- EXPLORE -->
+<section class="sec" id="explore">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="kicker">Điểm đến</p><h2 class="title">Chọn một miền đất, <em>bắt đầu câu chuyện</em></h2></div>
+      <p class="sub">Lọc theo vùng miền, phong cách du lịch hoặc gõ tên địa danh. Nhấn vào thẻ để xem chi tiết.</p>
+    </div>
+    <div class="controls reveal">
+      <label class="search2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" placeholder="Tìm theo tên, món ăn, tỉnh…"></label>
+      <div class="seg" id="regSeg">
+        <button class="on" data-r="all">Tất cả</button><button data-r="bac">Bắc</button><button data-r="trung">Trung</button><button data-r="nam">Nam</button>
+      </div>
+      <select class="sel" id="sort" aria-label="Sắp xếp">
+        <option value="rating">Đánh giá cao nhất</option><option value="north">Bắc → Nam</option><option value="days">Số ngày ít → nhiều</option><option value="name">Tên A → Z</option>
+      </select>
+      <button class="btn ghost small" id="favOnly" type="button">♥ Đã lưu</button>
+    </div>
+    <div class="cats reveal" id="cats"></div>
+    <p class="result-info" id="resInfo"></p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="sec map-sec" id="map">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="kicker">Bản đồ tương tác</p><h2 class="title">Hình chữ S <em>thân thương</em></h2></div>
+      <p class="sub">Chọn miền để phóng to, chạm vào điểm đỏ để xem địa danh.</p>
+    </div>
+    <div class="map-layout">
+      <div class="map-box reveal" id="mapBox"></div>
+      <div class="map-panel reveal"><div class="mp-card" id="mapPanel"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOD -->
+<section class="sec" id="food">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="kicker">Ẩm thực</p><h2 class="title">Mỗi miền một <em>hương vị</em></h2></div>
+      <p class="sub">Phở thanh tao, bún bò đậm đà, hủ tiếu ngọt lành — nếm đủ ba miền mới hiểu thế nào là người Việt.</p>
+    </div>
+    <div class="food-tabs reveal seg" style="display:inline-flex" id="foodTabs">
+      <button class="on" data-r="bac">Miền Bắc</button><button data-r="trung">Miền Trung</button><button data-r="nam">Miền Nam</button>
+    </div>
+    <div class="food-grid" id="foodGrid" style="margin-top:30px"></div>
+  </div>
+</section>
+
+<!-- FESTIVAL -->
+<section class="sec fest-sec" id="festival">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="kicker">Lịch lễ hội & mùa đẹp</p><h2 class="title">Đi đúng lúc, <em>đẹp đúng mùa</em></h2></div>
+      <p class="sub">Chọn tháng bạn dự định đi để biết nơi nào đang vào mùa hoa, mùa lúa hay lễ hội.</p>
+    </div>
+    <div class="months reveal" id="months"></div>
+    <div class="fest-grid" id="festGrid"></div>
+    <p class="note">* Thời gian một số lễ hội tính theo âm lịch nên có thể thay đổi mỗi năm. Hãy kiểm tra lại trước khi lên đường.</p>
+  </div>
+</section>
+
+<!-- PLANNER -->
+<section class="sec" id="planner">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="kicker">Gợi ý hành trình</p><h2 class="title">Cho chúng tôi biết, <em>ta sẽ chọn giúp bạn</em></h2></div>
+      <p class="sub">Trả lời vài câu hỏi ngắn, thuật toán sẽ chấm điểm mức độ phù hợp của từng điểm đến.</p>
+    </div>
+    <div class="plan">
+      <form class="plan-form reveal" id="planForm">
+        <div class="fld"><label for="pMonth">Bạn dự định đi tháng mấy?</label>
+          <select class="sel" id="pMonth" style="width:100%"></select></div>
+        <div class="fld"><span class="l">Bạn có bao nhiêu ngày?</span>
+          <div class="day-row">
+            <label class="pill"><input type="radio" name="days" value="1"><span>1</span></label>
+            <label class="pill"><input type="radio" name="days" value="2"><span>2</span></label>
+            <label class="pill"><input type="radio" name="days" value="3" checked><span>3</span></label>
+            <label class="pill"><input type="radio" name="days" value="4"><span>4</span></label>
+            <label class="pill"><input type="radio" name="days" value="5"><span>5</span></label>
+            <label class="pill"><input type="radio" name="days" value="6"><span>6</span></label>
+            <label class="pill"><input type="radio" name="days" value="7"><span>7</span></label>
+          </div></div>
+        <div class="fld"><span class="l">Phong cách yêu thích</span><div class="pills" id="pCats"></div></div>
+        <div class="fld"><span class="l">Vùng miền</span><div class="pills" id="pReg"></div></div>
+        <button class="btn" type="submit">✦ Gợi ý cho tôi</button>
+      </form>
+      <div class="plan-out" id="planOut"><div class="plan-ph"><b>Hành trình của bạn sẽ hiện ở đây</b>Chọn sở thích và nhấn “Gợi ý cho tôi”.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec contact-sec" id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="kicker">Liên hệ</p><h2 class="title">Có câu hỏi? <em>Hãy nhắn cho chúng tôi</em></h2></div>
+      <p class="sub">Góp ý địa danh, hợp tác hoặc cần tư vấn hành trình — chúng tôi luôn sẵn lòng lắng nghe.</p>
+    </div>
+    <div class="contact">
+      <div class="c-info reveal">
+        <div class="c-item"><i aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 6 8-6"/></svg></i><div><small>Email</small><a id="cMail" href="#"></a></div></div>
+        <div class="c-item"><i aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></i><div><small>Điện thoại</small><a href="tel:+84362077605">0362 077 605</a></div></div>
+        <div class="c-item"><i aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.500V16c3 3 9 3 12 0v-4.500M22 9v5"/></svg></i><div><small>Lớp</small>CT25CD31</div></div>
+        <div class="faq">
+          <details><summary>Đi du lịch mùa nào đẹp?</summary><p>Tùy nơi. Miền Bắc đẹp nhất vào tháng 9–11 và 3–4, miền Trung khoảng tháng 2–8, miền Nam vào mùa khô từ tháng 12 đến tháng 4.</p></details>
+          <details><summary>Chi phí một chuyến khoảng bao nhiêu?</summary><p>Ước tính cho một người đi 3 ngày 2 đêm: khoảng 2–5 triệu đồng, chưa gồm vé máy bay. Giá thay đổi theo mùa và cách bạn đi.</p></details>
+          <details><summary>Nên đi mấy ngày?</summary><p>Một thành phố hoặc một điểm biển thường cần 2–3 ngày. Cung đường dài như Hà Giang nên dành 3–4 ngày.</p></details>
+          <details><summary>Thông tin trên trang có chính xác không?</summary><p>Thông tin mang tính tham khảo. Hãy kiểm tra giá vé, giờ mở cửa và thời tiết trước khi khởi hành.</p></details>
+        </div>
+      </div>
+      <form class="c-form reveal" id="cForm" novalidate>
+        <div class="fld"><label for="cName">Họ và tên</label><input id="cName" autocomplete="name" placeholder="Nguyễn Văn A"><div class="c-err"></div></div>
+        <div class="fld"><label for="cEmail">Email</label><input id="cEmail" type="email" autocomplete="email" placeholder="ban@example.com"><div class="c-err"></div></div>
+        <div class="fld"><span class="l">Chủ đề</span><div class="c-topics"><label><input type="radio" name="cTopic" value="Hỏi lịch trình" checked><span>Hỏi lịch trình</span></label><label><input type="radio" name="cTopic" value="Góp ý địa điểm"><span>Góp ý địa điểm</span></label><label><input type="radio" name="cTopic" value="Chia sẻ trải nghiệm"><span>Chia sẻ trải nghiệm</span></label><label><input type="radio" name="cTopic" value="Hợp tác"><span>Hợp tác</span></label></div></div>
+        <div class="fld"><label for="cMsg">Nội dung</label><textarea id="cMsg" maxlength="1000" placeholder="Bạn muốn chia sẻ điều gì?"></textarea><div class="c-err"></div><div class="c-count" id="cCount">0/1000</div></div>
+        <input id="cWeb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+        <button class="btn" type="submit">✈ Gửi tin nhắn</button>
+      </form>
+      <div class="c-done" id="cDone" role="status" hidden>
+        <div class="c-check">✔</div>
+        <h3>Đã gửi lời nhắn</h3>
+        <p>Cảm ơn bạn. Mình sẽ đọc và liên hệ lại qua email nếu cần.</p>
+        <button type="button" class="btn ghost" id="cAgain">Gửi tin khác</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<button class="to-top" id="toTop" aria-label="Lên đầu trang">↑</button>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="logo" href="#home" style="color:var(--ink)"><span>Dấu Chân <b>Việt</b></span></a><p>Cẩm nang khám phá địa phương Việt Nam — nơi mỗi chuyến đi là một câu chuyện và mỗi vùng đất là một người bạn mới.</p></div>
+      <div><h5>Khám phá</h5><ul><li><a href="#explore">Điểm đến</a></li><li><a href="#map">Bản đồ</a></li><li><a href="#food">Ẩm thực</a></li><li><a href="#festival">Lễ hội</a></li><li><a href="#planner">Gợi ý hành trình</a></li><li><a href="#contact">Liên hệ</a></li></ul></div>
+      <div><h5>Du lịch có trách nhiệm</h5><ul><li><span>Không xả rác nơi thiên nhiên</span></li><li><span>Tôn trọng phong tục địa phương</span></li><li><span>Ủng hộ cơ sở, nghề thủ công bản địa</span></li></ul></div>
+    </div>
+    <div class="copy"><span>© <span id="yr">2026</span> Dấu Chân Việt. Thông tin mang tính tham khảo, hãy kiểm tra lại trước khi khởi hành.</span><span>Hoàng Sa, Trường Sa là của Việt Nam 🇻🇳</span></div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" id="modal"><button class="close" id="mClose" aria-label="Đóng">✕</button><div id="modalBody"></div></div>
+</div>
+
+<!-- DRAWER -->
+<div class="overlay" id="drOverlay" style="place-items:stretch"></div>
+<aside class="drawer" id="drawer" aria-label="Chuyến đi của tôi">
+  <div class="dr-head"><h3>Chuyến đi của tôi</h3><button class="close" id="drClose" aria-label="Đóng">✕</button></div>
+  <div class="dr-list" id="drList"></div>
+  <div class="dr-foot" id="drFoot"></div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+<script src="lang.js"></script>
+
+</body>
+</html>
