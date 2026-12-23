@@ -169,7 +169,7 @@ const FEST=[
 /* ============ TIỆN ÍCH ============ */
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
-let favs=[];try{favs=JSON.parse(localStorage.getItem('dcv_trip')||'[]')}catch(e){}
+let favs=[];try{const v=JSON.parse(localStorage.getItem('dcv_trip')||'[]');if(Array.isArray(v))favs=[...new Set(v)].filter(id=>D.some(d=>d.id===id))}catch(e){}
 const saveFavs=()=>{try{localStorage.setItem('dcv_trip',JSON.stringify(favs))}catch(e){}};
 const heart='<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.7 4.7 0 0 1 8-3.3A4.7 4.7 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>';
 const pinI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>';
